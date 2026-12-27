@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>O Shopping Login</title></head>
+<body style="font-family:sans-serif;padding:20px">
+<h2>O Shopping Login</h2>
+<input id="phone" placeholder="+91 9876543210" style="width:100%;padding:14px;font-size:18px"><br><br>
+<button id="send" style="width:100%;padding:14px;background:#0b4dff;color:#fff;border:0">Send OTP</button>
+<div id="recaptcha"></div><br>
+<input id="otp" placeholder="Enter OTP" style="width:100%;padding:14px;font-size:18px"><br><br>
+<button id="verify" style="width:100%;padding:14px;background:green;color:#fff;border:0">Verify OTP</button>
+<p id="msg"></p>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBlPNrI_dyixybhVdUxIcVmRAfP-N_wj64",authDomain:"o-shopping-277ad.firebaseapp.com",projectId:"o-shopping-277ad",storageBucket:"o-shopping-277ad.firebasestorage.app",messagingSenderId:"488016271296",appId:"1:488016271296:web:7c4803e8ddbd8aeaddda25"});
+const auth=firebase.auth();let result;
+window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha',{size:'invisible'});
+document.getElementById('send').onclick=async()=>{try{let p=document.getElementById('phone').value.trim();if(!p.startsWith('+'))p='+91'+p;result=await auth.signInWithPhoneNumber(p,window.recaptchaVerifier);msg.innerText='OTP sent!'}catch(e){msg.innerText=e.message}};
+document.getElementById('verify').onclick=async()=>{try{await result.confirm(document.getElementById('otp').value);msg.innerText='Login Success!'}catch(e){msg.innerText=e.message}};
+</script></body></html>
