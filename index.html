@@ -73,3 +73,4 @@ renderCategories();renderProducts();updateCounts();
 <a href="login.html" style="position:fixed;top:70px;right:15px;z-index:9999;background:#ff6a00;color:#fff;padding:10px 18px;border-radius:25px;font-weight:bold;text-decoration:none">Login</a></body></html>
 <link rel="manifest" href="manifest.json">
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+<script>document.querySelectorAll('button').forEach(b=>{if(b.innerText.trim()=='Continue')b.onclick=()=>location.href='login.html'})</script>
