@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create Profile</title></head>
+<body style="font-family:sans-serif;padding:20px;background:#f5f7fb">
+<h2>Create Your Profile</h2>
+<input id="pname" placeholder="Full Name" style="width:100%;padding:14px;margin:8px 0;font-size:17px;box-sizing:border-box">
+<input id="paddress" placeholder="Full Address" style="width:100%;padding:14px;margin:8px 0;font-size:17px;box-sizing:border-box">
+<input id="ppin" placeholder="PIN Code" inputmode="numeric" style="width:100%;padding:14px;margin:8px 0;font-size:17px;box-sizing:border-box">
+<button onclick="saveProfile()" style="width:100%;padding:15px;background:#0b4dff;color:#fff;border:0;font-size:18px;border-radius:10px">Save Profile</button>
+<script>
+document.getElementById('pname').value=localStorage.getItem('oshop_name')||'';
+document.getElementById('paddress').value=localStorage.getItem('oshop_address')||'';
+document.getElementById('ppin').value=localStorage.getItem('oshop_pin')||'';
+function saveProfile(){var n=document.getElementById('pname').value;if(!n.trim()){alert('Name likho');return}
+localStorage.setItem('oshop_name',n);
+localStorage.setItem('oshop_address',document.getElementById('paddress').value);
+localStorage.setItem('oshop_pin',document.getElementById('ppin').value);
+alert('Profile Created!');location.href='index.html'}
+</script></body></html>
