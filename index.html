@@ -70,6 +70,6 @@ function checkout(){if(!cart.length){toast("Your cart is empty");return}showPage
 function showPage(p){["home","cart","wishlist","orders","account","admin","chat","checkout"].forEach(x=>document.getElementById(x+"Page").classList.toggle("hidden",x!==p));if(p==="cart")renderCart();if(p==="wishlist")renderWishlist();document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));let idx={home:0,wishlist:1,cart:2,orders:3,account:4}[p];if(idx!==undefined)document.querySelectorAll(".bottom button")[idx].classList.add("active");window.scrollTo(0,0)}
 renderCategories();renderProducts();updateCounts();
 </script>
-</body></html>
+<a href="login.html" style="position:fixed;top:70px;right:15px;z-index:9999;background:#ff6a00;color:#fff;padding:10px 18px;border-radius:25px;font-weight:bold;text-decoration:none">Login</a></body></html>
 <link rel="manifest" href="manifest.json">
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
