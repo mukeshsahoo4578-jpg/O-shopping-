@@ -237,3 +237,17 @@ showCart2();
 }
 },2600);
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('#sellerCartBox2 > div').forEach(function(card){
+if(card.querySelector('.cartOrderBtn'))return;
+var title=card.querySelector('b')?card.querySelector('b').innerText:'Product';
+var price=card.innerText.match(/₹(\d+)/)?card.innerText.match(/₹(\d+)/)[1]:'0';
+var a=document.createElement('a');
+a.className='cartOrderBtn';a.innerText='🛒 Order';
+a.href='order.html?title='+encodeURIComponent(title)+'&price='+price;
+a.style.cssText='background:#ff6a00;color:#fff;padding:9px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin-left:6px';
+card.appendChild(a);
+});
+},800);
+</script>
