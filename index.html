@@ -360,3 +360,9 @@ state:parts[1]?parts[1].trim():''
 location.href='product.html';
 },true);
 </script>
+<script>
+document.addEventListener('click',function(e){
+var a=e.target.closest('a');
+if(a&&a.innerText.includes('Sell')){e.preventDefault();location.href='sell3.html'}
+},true);
+</script>
