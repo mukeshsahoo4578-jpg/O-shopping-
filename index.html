@@ -157,3 +157,12 @@ if(h.innerText.includes('Seller Products'))h.innerText='🛍️ Products';
 });
 },500);
 </script>
+<script>
+setTimeout(function(){
+for(var i=1;i<10000;i++){clearInterval(i)}
+var p=document.getElementById('products');if(p)p.style.display='none';
+var t=document.getElementById('productsTitle');if(t)t.style.display='none';
+var c=document.getElementById('categories');if(c)c.style.display='none';
+document.querySelectorAll('#plist p').forEach(function(x){x.style.display='none'});
+},3000);
+</script>
