@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sell Product</title></head>
+<body style="font-family:sans-serif;padding:20px;background:#f5f7fb">
+<h2>📦 Sell Your Product</h2>
+<input id="ptitle" placeholder="Product Name" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pprice" placeholder="Price ₹" inputmode="numeric" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pcity" placeholder="City (e.g. Puri)" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pstate" placeholder="State (e.g. Odisha)" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pphone" placeholder="WhatsApp Number" inputmode="numeric" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pphoto" placeholder="Photo Link (optional)" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<textarea id="pdesc" placeholder="Product details" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box"></textarea>
+<button onclick="addProduct()" style="width:100%;padding:15px;background:#ff6a00;color:#fff;border:0;font-size:18px;border-radius:10px">Publish Product</button>
+<p id="pmsg"></p>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBlPNrI_dyixybhVdUxIcVmRAfP-N_wj64",authDomain:"o-shopping-277ad.firebaseapp.com",projectId:"o-shopping-277ad",storageBucket:"o-shopping-277ad.firebasestorage.app",messagingSenderId:"488016271296",appId:"1:488016271296:web:7c4803e8ddbd8aeaddda25"});
+var db=firebase.firestore();
+async function addProduct(){
+var seller=localStorage.getItem('oshop_name');
+if(!seller){alert('Pehle Login + Profile banao');location.href='login.html';return}
+var t=document.getElementById('ptitle').value,pr=document.getElementById('pprice').value,c=document.getElementById('pcity').value,s=document.getElementById('pstate').value;
+if(!t||!pr||!c||!s){alert('Product, Price, City, State jarur bharo');return}
+document.getElementById('pmsg').innerText='Publishing...';
+try{await db.collection('products').add({title:t,price:Number(pr),city:c,state:s,phone:document.getElementById('pphone').value,photo:document.getElementById('pphoto').value,desc:document.getElementById('pdesc').value,seller:seller,created:Date.now()});
+alert('Product Published!');location.href='index.html'}catch(e){document.getElementById('pmsg').innerText=e.message}}
+</script></body></html>
