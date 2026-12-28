@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sell Product</title></head>
+<body style="font-family:sans-serif;padding:20px;background:#f5f7fb">
+<h2>📦 Sell Your Product</h2>
+<label style="display:block;background:#fff;border:2px dashed #0b4dff;border-radius:12px;padding:25px;text-align:center;font-size:18px">📸 Product Photo Select Karo
+<input id="pfile" type="file" accept="image/*" style="display:none"></label>
+<img id="preview" style="width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-top:10px;display:none">
+<input id="ptitle" placeholder="Product Name" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pprice" placeholder="Price ₹" inputmode="numeric" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pcity" placeholder="City (e.g. Puri)" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pstate" placeholder="State (e.g. Odisha)" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pphone" placeholder="WhatsApp Number" inputmode="numeric" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pdays" placeholder="Delivery Time - kitne din? (e.g. 3-5)" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<input id="pcharge" placeholder="Delivery Charge ₹ (FREE ke liye 0)" inputmode="numeric" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<textarea id="pdesc" placeholder="Product details" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box"></textarea>
+<button onclick="addProduct()" style="width:100%;padding:15px;background:#ff6a00;color:#fff;border:0;font-size:18px;border-radius:10px">Publish Product with Photo</button>
+<p id="pmsg"></p>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBlPNrI_dyixybhVdUxIcVmRAfP-N_wj64",authDomain:"o-shopping-277ad.firebaseapp.com",projectId:"o-shopping-277ad",storageBucket:"o-shopping-277ad.firebasestorage.app",messagingSenderId:"488016271296",appId:"1:488016271296:web:7c4803e8ddbd8aeaddda25"});
+var photoData='';
+document.getElementById('pfile').onchange=function(e){
+var file=e.target.files[0];if(!file)return;
+var img=new Image();img.onload=function(){
+var c=document.createElement('canvas');var w=800,h=img.height*(800/img.width);
+c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+photoData=c.toDataURL('image/jpeg',0.7);
+var pv=document.getElementById('preview');pv.src=photoData;pv.style.display='block';
+pmsg.innerText='Photo ready ✅'};
+img.src=URL.createObjectURL(file)};
+async function addProduct(){
+var seller=localStorage.getItem('oshop_name');
+if(!seller){alert('Pehle Login + Profile banao');location.href='login.html';return}
+if(!photoData){alert('Pehle product photo select karo');return}
+if(!ptitle.value||!pprice.value||!pcity.value||!pstate.value||!pdays.value||pcharge.value==''){alert('Sab box bharo, Delivery Time aur Charge bhi');return}
+pmsg.innerText='Publishing...';
+try{await firebase.firestore().collection('products').add({title:ptitle.value,price:Number(pprice.value),city:pcity.value,state:pstate.value,phone:pphone.value,photo:photoData,desc:pdesc.value,deliveryDays:pdays.value,deliveryCharge:Number(pcharge.value),seller:seller,created:Date.now()});
+alert('🎉 Product Published!');location.href='index.html'}catch(e){pmsg.innerText=e.message}}
+</script></body></html>
