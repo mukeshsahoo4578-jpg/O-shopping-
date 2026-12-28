@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Orders</title></head>
+<body style="font-family:sans-serif;padding:20px;background:#f5f7fb">
+<h2>📦 My Orders - Track Location</h2>
+<input id="ophone" placeholder="Apna Mobile Number likho" inputmode="numeric" style="width:100%;padding:14px;margin:7px 0;font-size:17px;box-sizing:border-box">
+<button onclick="findOrders()" style="width:100%;padding:15px;background:#0b4dff;color:#fff;border:0;font-size:18px;border-radius:10px">Track My Order</button>
+<div id="olist" style="margin-top:15px"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBlPNrI_dyixybhVdUxIcVmRAfP-N_wj64",authDomain:"o-shopping-277ad.firebaseapp.com",projectId:"o-shopping-277ad",storageBucket:"o-shopping-277ad.firebasestorage.app",messagingSenderId:"488016271296",appId:"1:488016271296:web:7c4803e8ddbd8aeaddda25"});
+async function findOrders(){
+var ph=document.getElementById('ophone').value.trim();
+olist.innerHTML='Searching...';
+try{var snap=await firebase.firestore().collection('orders').where('phone','==',ph).get();
+if(snap.empty){olist.innerHTML='Is number par koi order nahi mila';return}
+var h='';snap.forEach(function(d){var o=d.data();
+h+='<div style="background:#fff;border-radius:12px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #ddd">';
+h+='<h3>'+o.product+'</h3><b style="color:green">₹'+o.total+'</b> (Qty '+o.qty+')';
+h+='<p>📍 <b>From:</b> '+(o.fromCity||'Seller')+', '+(o.fromState||'')+'<br>🏠 <b>Delivery to:</b> '+o.address+', '+o.city+', '+o.state+' - '+o.pin+'</p>';
+h+='<p>🚚 <b>Status:</b> <span style="background:#fff3cd;padding:5px 10px;border-radius:15px">'+o.status+'</span></p>';
+if(o.currentLocation)h+='<p>📍 <b>Abhi product yaha hai:</b> '+o.currentLocation+'</p>';
+h+='<p>👤 Seller: '+o.seller+'</p></div>'});
+olist.innerHTML=h}catch(e){olist.innerHTML=e.message}}
+</script></body></html>
