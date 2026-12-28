@@ -251,3 +251,43 @@ card.appendChild(a);
 });
 },800);
 </script>
+<script>
+setTimeout(function(){
+var head=[].find.call(document.querySelectorAll('h1,h2'),function(h){return h.innerText.trim()=='Order tracking'});
+if(!head)return;
+var page=head.parentElement;
+page.querySelectorAll('div').forEach(function(d){
+if(d.innerText&&d.innerText.includes('Demo order status'))d.style.display='none'});
+var box=document.createElement('div');
+box.innerHTML='<input id="trackPhone" placeholder="Apna Mobile Number" inputmode="numeric" style="width:100%;padding:14px;margin:10px 0;font-size:17px;box-sizing:border-box;border-radius:10px;border:1px solid #ccc">'
++'<button id="trackBtn" style="width:100%;padding:15px;background:#0b4dff;color:#fff;border:0;font-size:18px;border-radius:10px">Track Order</button>'
++'<div id="trackList" style="margin-top:15px"></div>';
+page.appendChild(box);
+document.getElementById('trackBtn').onclick=async function(){
+var ph=document.getElementById('trackPhone').value.trim();
+var list=document.getElementById('trackList');list.innerHTML='Searching...';
+try{
+var snap=await firebase.firestore().collection('orders').where('phone','==',ph).get();
+if(snap.empty){list.innerHTML='Is number par koi order nahi mila';return}
+var steps=['Order Placed','Confirmed','Packed','Shipped','Out for Delivery','Delivered'];
+var h='';
+snap.forEach(function(d){var o=d.data();
+var idx=0;
+if(o.status=='Confirmed')idx=1;
+if(o.status=='Packed')idx=2;
+if(o.status=='Shipped')idx=3;
+if(o.status=='Out for Delivery')idx=4;
+if(o.status=='Delivered')idx=5;
+h+='<div style="background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #ddd">';
+h+='<h3>'+o.product+' - ₹'+o.total+'</h3>';
+steps.forEach(function(st,i){
+h+='<p style="font-size:17px;margin:10px 0;color:'+(i<=idx?'green':'#999')+'">'
++(i<=idx?'✅':'⚪')+' '+st+(i==idx?' <b>(Abhi yaha hai)</b>':'')+'</p>'});
+h+='<hr><p>📍 <b>From:</b> '+(o.fromCity||'')+', '+(o.fromState||'')+'</p>';
+if(o.currentLocation)h+='<p>🚚 <b>Abhi product yaha hai:</b> '+o.currentLocation+'</p>';
+h+='<p>🏠 <b>Delivery to:</b> '+o.address+', '+o.city+', '+o.state+' - '+o.pin+'</p>';
+h+='</div>'});
+list.innerHTML=h;
+}catch(e){list.innerHTML=e.message}};
+},2800);
+</script>
