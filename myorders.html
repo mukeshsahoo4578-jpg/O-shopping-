@@ -19,6 +19,6 @@ h+='<h3>'+o.product+'</h3><b style="color:green">₹'+o.total+'</b> (Qty '+o.qty
 h+='<p>📍 <b>From:</b> '+(o.fromCity||'Seller')+', '+(o.fromState||'')+'<br>🏠 <b>Delivery to:</b> '+o.address+', '+o.city+', '+o.state+' - '+o.pin+'</p>';
 h+='<p>🚚 <b>Status:</b> <span style="background:#fff3cd;padding:5px 10px;border-radius:15px">'+o.status+'</span></p>';
 if(o.currentLocation)h+='<p>📍 <b>Abhi product yaha hai:</b> '+o.currentLocation+'</p>';
-h+='<p>👤 Seller: '+o.seller+'</p></div>'});
+'</p></div>'});
 olist.innerHTML=h}catch(e){olist.innerHTML=e.message}}
 </script></body></html>
