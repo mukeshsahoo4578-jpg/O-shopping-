@@ -14,5 +14,5 @@ firebase.initializeApp({apiKey:"AIzaSyBlPNrI_dyixybhVdUxIcVmRAfP-N_wj64",authDom
 const auth=firebase.auth();let result;
 window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha',{size:'invisible'});
 document.getElementById('send').onclick=async()=>{try{let p=document.getElementById('phone').value.trim();if(!p.startsWith('+'))p='+91'+p;result=await auth.signInWithPhoneNumber(p,window.recaptchaVerifier);msg.innerText='OTP sent!'}catch(e){msg.innerText=e.message}};
-document.getElementById('verify').onclick=async()=>{try{await result.confirm(document.getElementById('otp').value);msg.innerText='Login Success!';location.href='profile.html'}catch(e){msg.innerText=e.message}};
+document.getElementById('verify').onclick=async()=>{try{await result.confirm(document.getElementById('otp').value);msg.innerText='Login Success!';location.href='profile2.html'}catch(e){msg.innerText=e.message}};
 </script></body></html>
