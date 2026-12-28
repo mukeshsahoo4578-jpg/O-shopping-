@@ -339,3 +339,24 @@ if(h){h.style.cursor='pointer';h.onclick=openDetail}
 },800);
 },3700);
 </script>
+<script>
+document.addEventListener('click',function(e){
+var card=e.target.closest('#plist > div');
+if(!card)return;
+if(e.target.tagName!='IMG'&&e.target.tagName!='H3')return;
+var title=card.querySelector('h3')?card.querySelector('h3').innerText:'Product';
+var m=card.innerText.match(/₹(\d+)/);
+var price=m?Number(m[1]):0;
+var photo=card.querySelector('img')?card.querySelector('img').src:'';
+var ps=card.querySelectorAll('p');
+var locText=ps.length?ps[0].textContent:'';
+var parts=locText.replace(/[^a-zA-Z, ]/g,'').split(',');
+var desc=ps.length>1?ps[ps.length-1].textContent:'';
+localStorage.setItem('oshop_view_product',JSON.stringify({
+title:title,price:price,photo:photo,desc:desc,
+city:parts[0]?parts[0].trim():'',
+state:parts[1]?parts[1].trim():''
+}));
+location.href='product.html';
+},true);
+</script>
