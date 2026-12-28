@@ -166,3 +166,42 @@ var c=document.getElementById('categories');if(c)c.style.display='none';
 document.querySelectorAll('#plist p').forEach(function(x){x.style.display='none'});
 },3000);
 </script>
+<script>
+setTimeout(function(){
+var sec=document.getElementById('sellerProducts');
+var home=document.getElementById('homePage');
+if(sec&&home)home.appendChild(sec);
+document.querySelectorAll('.cartBtn').forEach(function(b){
+b.onclick=function(){
+var card=b.parentElement;
+var title=card.querySelector('h3').innerText;
+var price=Number(card.querySelector('b').innerText.replace(/[^0-9]/g,''));
+var photo=card.querySelector('img')?card.querySelector('img').src:'';
+var items=JSON.parse(localStorage.getItem('oshop_cart_items')||'[]');
+items.push({title:title,price:price,photo:photo});
+localStorage.setItem('oshop_cart_items',JSON.stringify(items));
+alert('Added to cart 🛒 Cart me dekho');
+}});
+var cartPage=document.getElementById('cartPage');
+var box=document.createElement('div');box.id='sellerCartBox';
+cartPage.appendChild(box);
+function showCart(){
+var items=JSON.parse(localStorage.getItem('oshop_cart_items')||'[]');
+if(!items.length){box.innerHTML='';return}
+var total=0,h='<h3>🛒 Your Cart Items</h3>';
+items.forEach(function(it,i){total+=it.price;
+h+='<div style="background:#fff;border-radius:12px;padding:12px;margin:10px 0;display:flex;gap:12px;align-items:center">';
+if(it.photo)h+='<img src="'+it.photo+'" style="width:70px;height:70px;object-fit:cover;border-radius:10px">';
+h+='<div style="flex:1"><b>'+it.title+'</b><br><span style="color:green;font-weight:bold">₹'+it.price+'</span></div>';
+h+='<button onclick="removeCartItem('+i+')" style="background:red;color:#fff;border:0;padding:9px 12px;border-radius:20px">Remove</button></div>'});
+h+='<h3>Total: ₹'+total+'</h3>';
+box.innerHTML=h;
+}
+window.removeCartItem=function(i){
+var items=JSON.parse(localStorage.getItem('oshop_cart_items')||'[]');
+items.splice(i,1);localStorage.setItem('oshop_cart_items',JSON.stringify(items));showCart()};
+showCart();
+document.querySelectorAll('button').forEach(function(btn){
+if(btn.innerText.includes('Cart'))btn.addEventListener('click',function(){setTimeout(showCart,300)})});
+},2500);
+</script>
