@@ -16,8 +16,8 @@
 <script>
 firebase.initializeApp({apiKey:"AIzaSyBlPNrI_dyixybhVdUxIcVmRAfP-N_wj64",authDomain:"o-shopping-277ad.firebaseapp.com",projectId:"o-shopping-277ad",storageBucket:"o-shopping-277ad.firebasestorage.app",messagingSenderId:"488016271296",appId:"1:488016271296:web:7c4803e8ddbd8aeaddda25"});
 var q=new URLSearchParams(location.search);
-var title=q.get('title')||'Product',price=Number(q.get('price')||0),seller=q.get('seller')||'',sphone=q.get('sphone')||'';
-document.getElementById('pinfo').innerHTML='<h3>'+title+'</h3><b style="color:green;font-size:22px">₹'+price+'</b><p>Seller: '+seller+'</p>';
+var title=q.get('title')||'Product',price=Number(q.get('price')||0),seller=q.get('seller')||'',sphone=q.get('sphone')||'';var fromCity=q.get('fromCity')||'',fromState=q.get('fromState')||'';
+document.getElementById('pinfo').innerHTML='<h3>'+title+'</h3><b style="color:green;font-size:22px">₹'+price+'</b>';
 document.getElementById('bname').value=localStorage.getItem('oshop_name')||'';
 document.getElementById('baddress').value=localStorage.getItem('oshop_address')||'';
 document.getElementById('bpin').value=localStorage.getItem('oshop_pin')||'';
@@ -25,6 +25,6 @@ async function placeOrder(){
 var n=bname.value,p=bphone.value,a=baddress.value,c=bcity.value,s=bstate.value,pin=bpin.value,qty=Number(bqty.value);
 if(!n||p.length<10||!a||!c||!s||pin.length<6){alert('Sab details sahi bharo');return}
 omsg.innerText='Order ho raha hai...';
-try{await firebase.firestore().collection('orders').add({product:title,price:price,qty:qty,total:price*qty,seller:seller,sellerPhone:sphone,buyer:n,phone:p,address:a,city:c,state:s,pin:pin,status:'New Order',created:Date.now()});
+try{await firebase.firestore().collection('orders').add({product:title,price:price,qty:qty,total:price*qty,seller:seller,sellerPhone:sphone,buyer:n,phone:p,address:a,city:c,state:s,pin:pin,fromCity:fromCity,fromState:fromState,status:'New Order',created:Date.now()});
 alert('🎉 Order Placed! Cash on Delivery ₹'+(price*qty));location.href='index.html'}catch(e){omsg.innerText=e.message}}
 </script></body></html>
