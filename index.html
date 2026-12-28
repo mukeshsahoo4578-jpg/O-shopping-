@@ -205,3 +205,35 @@ document.querySelectorAll('button').forEach(function(btn){
 if(btn.innerText.includes('Cart'))btn.addEventListener('click',function(){setTimeout(showCart,300)})});
 },2500);
 </script>
+<script>
+setTimeout(function(){
+var sec=document.getElementById('sellerProducts');
+document.querySelectorAll('button').forEach(function(btn){
+var txt=btn.innerText.trim();
+if(txt=='Home')btn.addEventListener('click',function(){sec.style.display='block'});
+if(['Wishlist','Cart','Orders','Account'].includes(txt))
+btn.addEventListener('click',function(){sec.style.display='none'});
+});
+var cartHead=[].find.call(document.querySelectorAll('h1,h2'),function(h){return h.innerText.trim()=='My Cart'});
+if(cartHead){
+var box=document.createElement('div');box.id='sellerCartBox2';
+cartHead.parentElement.appendChild(box);
+function showCart2(){
+var items=JSON.parse(localStorage.getItem('oshop_cart_items')||'[]');
+if(!items.length){box.innerHTML='';return}
+var total=0,h='<h3>🛒 Your Cart Items</h3>';
+items.forEach(function(it,i){total+=it.price;
+h+='<div style="background:#fff;border-radius:12px;padding:12px;margin:10px 0;display:flex;gap:12px;align-items:center">';
+if(it.photo)h+='<img src="'+it.photo+'" style="width:70px;height:70px;object-fit:cover;border-radius:10px">';
+h+='<div style="flex:1"><b>'+it.title+'</b><br><span style="color:green;font-weight:bold">₹'+it.price+'</span></div>';
+h+='<button onclick="removeCartItem2('+i+')" style="background:red;color:#fff;border:0;padding:9px 12px;border-radius:20px">Remove</button></div>'});
+h+='<h3>Total: ₹'+total+'</h3>';box.innerHTML=h}
+window.removeCartItem2=function(i){
+var items=JSON.parse(localStorage.getItem('oshop_cart_items')||'[]');
+items.splice(i,1);localStorage.setItem('oshop_cart_items',JSON.stringify(items));showCart2()};
+document.querySelectorAll('button').forEach(function(btn){
+if(btn.innerText.trim()=='Cart')btn.addEventListener('click',function(){setTimeout(showCart2,300)})});
+showCart2();
+}
+},2600);
+</script>
