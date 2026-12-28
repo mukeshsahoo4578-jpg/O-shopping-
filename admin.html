@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seller Orders</title></head>
+<body style="font-family:sans-serif;padding:20px;background:#f5f7fb">
+<h2>🚚 All Orders - Delivery List</h2>
+<div id="alist">Loading...</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBlPNrI_dyixybhVdUxIcVmRAfP-N_wj64",authDomain:"o-shopping-277ad.firebaseapp.com",projectId:"o-shopping-277ad",storageBucket:"o-shopping-277ad.firebasestorage.app",messagingSenderId:"488016271296",appId:"1:488016271296:web:7c4803e8ddbd8aeaddda25"});
+var db=firebase.firestore();
+db.collection('orders').orderBy('created','desc').onSnapshot(function(snap){
+var h='';snap.forEach(function(d){var o=d.data();
+h+='<div style="background:#fff;border-radius:12px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #ddd">';
+h+='<h3>'+o.product+' - ₹'+o.total+'</h3>';
+h+='<p>👤 '+o.buyer+'<br>📞 <a href="tel:'+o.phone+'">'+o.phone+'</a><br>🏠 '+o.address+', '+o.city+', '+o.state+' - '+o.pin+'</p>';
+h+='<p>📍 From: '+(o.fromCity||'')+', '+(o.fromState||'')+'<br>🚚 Status: <b>'+o.status+'</b></p>';
+h+='<input id="loc_'+d.id+'" placeholder="Abhi product kaha hai? City likho" value="'+(o.currentLocation||'')+'" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">';
+['Packed','Shipped','Out for Delivery','Delivered'].forEach(function(st){
+h+='<button onclick="upd(\''+d.id+'\',\''+st+'\')" style="padding:10px 14px;margin:4px;border:0;border-radius:20px;background:#0b4dff;color:#fff">'+st+'</button>'});
+h+='</div>'});
+alist.innerHTML=h||'Koi order nahi hai'});
+async function upd(id,st){
+var loc=document.getElementById('loc_'+id).value;
+await db.collection('orders').doc(id).update({status:st,currentLocation:loc});
+alert('Status update: '+st)}
+</script></body></html>
