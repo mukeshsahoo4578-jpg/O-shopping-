@@ -146,3 +146,14 @@ if(send)c.insertBefore(b,send);else c.appendChild(b);
 }
 })},800);
 </script>
+<script>
+setInterval(function(){
+var p=document.getElementById('products');if(p)p.style.display='none';
+var t=document.getElementById('productsTitle');if(t)t.style.display='none';
+var c=document.getElementById('categories');if(c)c.style.display='none';
+document.querySelectorAll('h2').forEach(function(h){
+if(h.innerText.includes('Shop by category'))h.style.display='none';
+if(h.innerText.includes('Seller Products'))h.innerText='🛍️ Products';
+});
+},500);
+</script>
