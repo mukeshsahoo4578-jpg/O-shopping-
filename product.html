@@ -75,3 +75,25 @@ alert('Review Published ⭐');reviewText.value='';loadReviews();
 }
 loadReviews();
 </script></body></html>
+<script>
+setTimeout(async function(){
+var buyerName=localStorage.getItem('oshop_name')||'';
+var buyerAddr=localStorage.getItem('oshop_address')||'';
+var buyerPin=localStorage.getItem('oshop_pin')||'';
+var days='Seller se confirm hoga',charge='Seller se confirm hoga';
+try{
+var snap=await firebase.firestore().collection('products').where('title','==',p.title).limit(1).get();
+snap.forEach(function(d){var x=d.data();
+if(x.deliveryDays)days=x.deliveryDays+' din';
+if(x.deliveryCharge!==undefined)charge=x.deliveryCharge==0?'FREE':'₹'+x.deliveryCharge;
+});
+}catch(e){}
+document.querySelectorAll('p').forEach(function(el){
+if(el.innerText.includes('Pure India me')){
+el.innerHTML='🏠 <b>Delivery to:</b> '+(buyerName?buyerName+', ':'')
++(buyerAddr||'Profile me address nahi hai')+(buyerPin?' - '+buyerPin:'')
++'<br>⏰ <b>Delivery Time:</b> '+days
++'<br>💵 <b>Delivery Charge:</b> '+charge;
+}});
+},800);
+</script>
