@@ -97,3 +97,40 @@ el.innerHTML='🏠 <b>Delivery to:</b> '+(buyerName?buyerName+', ':'')
 }});
 },800);
 </script>
+<script>
+setTimeout(function(){
+var recent=JSON.parse(localStorage.getItem('oshop_recent')||'[]');
+recent=recent.filter(function(x){return x.title&&x.price});
+localStorage.setItem('oshop_recent',JSON.stringify(recent));
+var box=document.getElementById('recentList');
+var others=recent.filter(function(x){return x.title!=p.title});
+if(!others.length){box.innerHTML='Abhi sirf yehi product dekha hai';return}
+box.innerHTML='';
+others.forEach(function(x){
+var row=document.createElement('div');
+row.style.cssText='display:flex;gap:12px;align-items:center;margin:12px 0;cursor:pointer';
+row.innerHTML=(x.photo?'<img src="'+x.photo+'" style="width:65px;height:65px;object-fit:cover;border-radius:10px">':'')
++'<div><b>'+x.title+'</b><br><span style="color:green;font-weight:bold">₹'+x.price+'</span>'
++'<br><small>Touch karke dekho 👆</small></div>';
+row.onclick=async function(){
+try{
+var snap=await firebase.firestore().collection('products').where('title','==',x.title).limit(1).get();
+var found=null;
+snap.forEach(function(d){found=d.data()});
+if(found){
+localStorage.setItem('oshop_view_product',JSON.stringify({
+title:found.title,price:found.price,photo:found.photo,desc:found.desc||'',
+city:found.city||'',state:found.state||''
+}));
+}else{
+localStorage.setItem('oshop_view_product',JSON.stringify(x));
+}
+}catch(e){
+localStorage.setItem('oshop_view_product',JSON.stringify(x));
+}
+location.reload();
+};
+box.appendChild(row);
+});
+},900);
+</script>
