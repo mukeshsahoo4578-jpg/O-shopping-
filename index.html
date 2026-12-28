@@ -129,3 +129,20 @@ c.querySelectorAll('p').forEach(function(p){p.style.cssText='font-size:13px;marg
 })},800);
 },1500);
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('#plist > div').forEach(function(c){
+c.querySelectorAll('p').forEach(function(p){p.style.display='none'});
+c.querySelectorAll('a').forEach(function(a){
+if(a.innerText.includes('WhatsApp')){a.innerText='Send';a.style.cssText='display:inline-block;background:#25D366;color:#fff;padding:9px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:14px;margin-top:8px'}
+if(a.className=='orderBtn'){a.innerText='Order';a.style.cssText='display:inline-block;background:#ff6a00;color:#fff;padding:9px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:14px;margin:8px 0 0 6px'}
+});
+if(!c.querySelector('.cartBtn')){
+var b=document.createElement('button');b.className='cartBtn';b.innerText='Add to cart';
+b.style.cssText='background:#0b4dff;color:#fff;border:0;padding:9px 12px;border-radius:20px;font-weight:bold;font-size:14px;margin-top:8px';
+b.onclick=function(){var n=Number(localStorage.getItem('oshop_seller_cart')||0)+1;localStorage.setItem('oshop_seller_cart',n);alert('Added to cart 🛒')};
+var send=[].find.call(c.querySelectorAll('a'),function(a){return a.innerText=='Send'});
+if(send)c.insertBefore(b,send);else c.appendChild(b);
+}
+})},800);
+</script>
