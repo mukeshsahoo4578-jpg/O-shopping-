@@ -74,3 +74,4 @@ renderCategories();renderProducts();updateCounts();
 <link rel="manifest" href="manifest.json">
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
 <script>document.querySelectorAll('button').forEach(b=>{if(b.innerText.trim()=='Continue')b.onclick=()=>location.href='login.html'})</script>
+<script>var un=localStorage.getItem('oshop_name');if(un){document.querySelectorAll('a').forEach(a=>{if(a.innerText.trim()=='Login'){a.innerText='Hi, '+un.split(' ')[0];a.href='profile2.html'}})}</script>
