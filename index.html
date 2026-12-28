@@ -93,3 +93,21 @@ h+='</div>'});
 document.getElementById('plist').innerHTML=h||'Abhi koi product nahi hai. Pehla product tum dalo!';
 },function(e){document.getElementById('plist').innerText=e.message});
 </script>
+<a href="myorders.html" style="position:fixed;bottom:145px;right:15px;z-index:9999;background:#0b4dff;color:#fff;padding:12px 18px;border-radius:30px;font-weight:bold;text-decoration:none">📦 My Orders</a>
+<script>
+document.querySelectorAll('a').forEach(a=>{if(a.innerText.includes('Sell'))a.href='sell2.html'});
+setInterval(function(){
+document.querySelectorAll('#plist > div').forEach(function(card){
+if(card.querySelector('.orderBtn'))return;
+var t=card.querySelector('h3')?card.querySelector('h3').innerText:'Product';
+var pr=card.querySelector('b')?card.querySelector('b').innerText.replace(/[^0-9]/g,''):'0';
+var txt=card.innerText;
+var loc=txt.match(/📍\s*([^,]+),\s*([^\n]+)/);
+var sel=txt.match(/Seller:\s*([^\n]+)/);
+var btn=document.createElement('a');
+btn.className='orderBtn';btn.innerText='🛒 Order Now';
+btn.href='order.html?title='+encodeURIComponent(t)+'&price='+pr+'&seller='+encodeURIComponent(sel?sel[1]:'')+'&fromCity='+encodeURIComponent(loc?loc[1]:'')+'&fromState='+encodeURIComponent(loc?loc[2]:'');
+btn.style.cssText='display:inline-block;margin-left:10px;background:#ff6a00;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold';
+card.appendChild(btn);
+})},1000);
+</script>
